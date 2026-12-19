@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniStadium · signup & subscribe</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- reset & base ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f9fbfd;
+            color: #1e2b3c;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* fallback font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        /* ----- header / nav ----- */
+        .site-header {
+            background: white;
+            border-bottom: 1px solid #e2e9f0;
+            padding: 18px 0;
+            box-shadow: 0 2px 10px rgba(0, 20, 40, 0.02);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #0b2b4f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: #2a7de1;
+            font-size: 1.9rem;
+        }
+
+        .logo span {
+            color: #0b2b4f;
+        }
+
+        .logo .bond {
+            font-weight: 400;
+            font-size: 1rem;
+            color: #6d7e92;
+            margin-left: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2e4258;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.15s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 3px;
+        }
+
+        .nav-links a:hover {
+            color: #1d6fe0;
+            border-bottom-color: #1d6fe0;
+        }
+
+        .nav-links .btn-outline {
+            border: 1.5px solid #1d6fe0;
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #1d6fe0;
+            font-weight: 600;
+            transition: all 0.15s;
+        }
+
+        .nav-links .btn-outline:hover {
+            background: #1d6fe0;
+            color: white;
+            border-bottom-color: transparent;
+        }
+
+        /* ----- main content ----- */
+        main {
+            flex: 1;
+            padding: 40px 0 60px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 28px;
+            padding: 36px 40px;
+            box-shadow: 0 12px 30px rgba(0, 20, 40, 0.06);
+            margin-bottom: 40px;
+            border: 1px solid #eef3f8;
+        }
+
+        .section-card:last-child {
+            margin-bottom: 0;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b2b4f;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1 i {
+            color: #1d6fe0;
+            font-size: 2rem;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0b2b4f;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: #1d6fe0;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e3b5a;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            color: #2d4055;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .muted {
+            color: #62778b;
+            font-size: 0.95rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e9f0;
+            margin: 28px 0;
+        }
+
+        /* ----- forms ----- */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 720px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e3b5a;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-group label i {
+            color: #1d6fe0;
+            font-size: 0.9rem;
+            width: 18px;
+        }
+
+        .form-group input {
+            padding: 14px 18px;
+            border: 1.5px solid #dae3ec;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border 0.15s, box-shadow 0.15s;
+            background: #ffffff;
+            width: 100%;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1d6fe0;
+            box-shadow: 0 0 0 4px rgba(29, 111, 224, 0.08);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 18px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #1d6fe0;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            font-size: 0.95rem;
+            color: #2d4055;
+        }
+
+        .checkbox-group a {
+            color: #1d6fe0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #1d6fe0;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 16px 32px;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            box-shadow: 0 8px 18px rgba(29, 111, 224, 0.25);
+            text-decoration: none;
+            line-height: 1.2;
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            background: #0f5bc4;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 22px rgba(29, 111, 224, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 6px 12px rgba(29, 111, 224, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1d6fe0;
+            border: 1.5px solid #1d6fe0;
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: #eef5ff;
+            color: #0f5bc4;
+            border-color: #0f5bc4;
+        }
+
+        .btn-small {
+            padding: 10px 22px;
+            font-size: 0.9rem;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        /* ----- subscription plans ----- */
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin: 30px 0 10px;
+        }
+
+        .plan-card {
+            border: 1.5px solid #e2e9f0;
+            border-radius: 24px;
+            padding: 28px 24px;
+            background: #ffffff;
+            transition: border 0.15s, box-shadow 0.15s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-card:hover {
+            border-color: #1d6fe0;
+            box-shadow: 0 8px 24px rgba(29, 111, 224, 0.08);
+        }
+
+        .plan-card.popular {
+            border-color: #1d6fe0;
+            background: linear-gradient(145deg, #ffffff, #f5faff);
+            box-shadow: 0 8px 24px rgba(29, 111, 224, 0.10);
+        }
+
+        .plan-badge {
+            display: inline-block;
+            background: #1d6fe0;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 4px 14px;
+            border-radius: 40px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            align-self: flex-start;
+        }
+
+        .plan-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0b2b4f;
+            margin-bottom: 8px;
+        }
+
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b2b4f;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #62778b;
+            letter-spacing: 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 12px 0 26px;
+            flex: 1;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: #2d4055;
+            padding: 6px 0;
+        }
+
+        .plan-features i {
+            color: #1d6fe0;
+            font-size: 0.9rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        .plan-card .btn {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+            padding: 14px 16px;
+            box-shadow: none;
+            font-size: 0.95rem;
+        }
+
+        .plan-card.popular .btn {
+            box-shadow: 0 8px 18px rgba(29, 111, 224, 0.25);
+        }
+
+        /* ----- terms / privacy content ----- */
+        .legal-content {
+            max-width: 100%;
+        }
+
+        .legal-content h2 {
+            margin-top: 32px;
+        }
+
+        .legal-content h2:first-of-type {
+            margin-top: 8px;
+        }
+
+        .legal-content ul {
+            margin: 12px 0 20px 24px;
+            color: #2d4055;
+        }
+
+        .legal-content li {
+            margin-bottom: 8px;
+        }
+
+        .legal-content .last-updated {
+            display: inline-block;
+            background: #eef5ff;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: #1d6fe0;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        /* ----- footer ----- */
+        .site-footer {
+            background: #0b1e30;
+            color: #b8cadc;
+            padding: 40px 0;
+            margin-top: 20px;
+            border-top: 1px solid #1d3349;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #b8cadc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.15s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            color: #7e94aa;
+        }
+
+        /* ----- utility / badges ----- */
+        .tag {
+            background: #eef5ff;
+            color: #1d6fe0;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* anchor offset for sticky header (no sticky but fine) */
+        :target {
+            scroll-margin-top: 20px;
+        }
+
+        /* email display */
+        .email-badge {
+            background: #eef5ff;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #1d6fe0;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .email-badge i {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <span>Mini<span style="font-weight:400;">Stadium</span></span>
+                <span class="bond">.bond</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#signup">Signup</a>
+                <a href="#subscribe">Subscribe</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms & Conditions</a>
+                <a href="#signup" class="btn-outline btn-small"><i class="fas fa-user-plus" style="margin-right:6px;"></i>Join</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== MAIN ========== -->
+    <main>
+        <div class="container">
+
+            <!-- ---------- SIGNUP SECTION ---------- -->
+            <section id="signup" class="section-card">
+                <h1><i class="fas fa-user-plus"></i> Create your account</h1>
+                <p class="muted" style="margin-bottom:6px;">Join <strong>ministadium.bond</strong> — start your 14‑day free trial. No credit card required.</p>
+                <div class="email-badge">
+                    <i class="fas fa-envelope"></i> evangelin@ministadium.bond
+                </div>
+                <form action="#" method="post" onsubmit="event.preventDefault(); alert('✨ Demo: signup form submitted (no data sent).');">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullname"><i class="fas fa-user"></i> Full name</label>
+                            <input type="text" id="fullname" name="fullname" placeholder="Evangelin Smith" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email address</label>
+                            <input type="email" id="email" name="email" placeholder="evangelin@ministadium.bond" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="password"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="password" name="password" placeholder="••••••••" required minlength="6" />
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm"><i class="fas fa-check-circle"></i> Confirm password</label>
+                            <input type="password" id="confirm" name="confirm" placeholder="••••••••" required minlength="6" />
+                        </div>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms-check" required />
+                        <label for="terms-check">
+                            I agree to the <a href="#terms">Terms & Conditions</a> and <a href="#privacy">Privacy Policy</a>.
+                        </label>
+                    </div>
+                    <div class="button-row">
+                        <button type="submit" class="btn"><i class="fas fa-rocket"></i> Create account</button>
+                        <span class="muted" style="font-size:0.9rem;">Already have an account? <a href="#" style="color:#1d6fe0; text-decoration:none; font-weight:500;">Log in</a></span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ---------- SUBSCRIBE SECTION ---------- -->
+            <section id="subscribe" class="section-card">
+                <h2><i class="fas fa-crown"></i> Choose your plan</h2>
+                <p>Subscribe to <strong>ministadium.bond</strong> and unlock full access to every stadium, analytics, and premium features. Cancel anytime.</p>
+
+                <div class="plan-grid">
+                    <!-- plan 1 -->
+                    <div class="plan-card">
+                        <div class="plan-name">Starter</div>
+                        <div class="plan-price">$0 <span>/month</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle"></i> Basic stadium access</li>
+                            <li><i class="fas fa-check-circle"></i> 2 live matches / month</li>
+                            <li><i class="fas fa-check-circle"></i> Community support</li>
+                            <li><i class="fas fa-check-circle"></i> 720p streaming</li>
+                        </ul>
+                        <button class="btn btn-secondary" onclick="alert('🚀 Starter plan selected — demo only.')">Get started</button>
+                    </div>
+                    <!-- plan 2 (popular) -->
+                    <div class="plan-card popular">
+                        <div class="plan-badge"><i class="fas fa-star" style="margin-right:6px;"></i>Most popular</div>
+                        <div class="plan-name">Pro</div>
+                        <div class="plan-price">$12 <span>/month</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle"></i> Unlimited live matches</li>
+                            <li><i class="fas fa-check-circle"></i> 1080p HD streaming</li>
+                            <li><i class="fas fa-check-circle"></i> Full analytics dashboard</li>
+                            <li><i class="fas fa-check-circle"></i> Priority support</li>
+                            <li><i class="fas fa-check-circle"></i> No ads</li>
+                        </ul>
+                        <button class="btn" onclick="alert('⭐ Pro plan selected — demo only.')">Subscribe now</button>
+                    </div>
+                    <!-- plan 3 -->
+                    <div class="plan-card">
+                        <div class="plan-name">Elite</div>
+                        <div class="plan-price">$29 <span>/month</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle"></i> Everything in Pro</li>
+                            <li><i class="fas fa-check-circle"></i> 4K ultra HD + HDR</li>
+                            <li><i class="fas fa-check-circle"></i> Exclusive match replays</li>
+                            <li><i class="fas fa-check-circle"></i> VIP stadium events</li>
+                            <li><i class="fas fa-check-circle"></i> Dedicated account manager</li>
+                        </ul>
+                        <button class="btn btn-secondary" onclick="alert('👑 Elite plan selected — demo only.')">Go Elite</button>
+                    </div>
+                </div>
+
+                <p class="muted" style="margin-top:28px;"><i class="fas fa-shield-alt" style="margin-right:6px;"></i> Secure payment. Cancel anytime. All plans include a 14‑day free trial.</p>
+            </section>
+
+            <!-- ---------- PRIVACY POLICY ---------- -->
+            <section id="privacy" class="section-card legal-content">
+                <h2><i class="fas fa-shield-alt"></i> Privacy Policy</h2>
+                <span class="last-updated"><i class="far fa-calendar-alt" style="margin-right:6px;"></i>Last updated: April 2025</span>
+
+                <p>At <strong>ministadium.bond</strong> (operated by MiniStadium), we take your privacy seriously. This policy explains how we collect, use, and protect your personal information when you use our website and services.</p>
+
+                <h3>1. Information we collect</h3>
+                <ul>
+                    <li><strong>Account data:</strong> name, email address (e.g. evangelin@ministadium.bond), and password when you sign up.</li>
+                    <li><strong>Subscription data:</strong> billing details, plan selection, and payment history.</li>
+                    <li><strong>Usage data:</strong> pages visited, matches watched, device information, and IP address.</li>
+                    <li><strong>Cookies:</strong> we use essential and analytics cookies to improve your experience.</li>
+                </ul>
+
+                <h3>2. How we use your information</h3>
+                <ul>
+                    <li>To provide and maintain your account and subscription.</li>
+                    <li>To personalize your experience and recommend content.</li>
+                    <li>To process payments and send transaction receipts.</li>
+                    <li>To send service updates, security alerts, and (if you opt in) marketing emails.</li>
+                    <li>To detect and prevent fraud or abuse.</li>
+                </ul>
+
+                <h3>3. Data sharing & disclosure</h3>
+                <p>We do not sell your personal data. We may share information with trusted service providers (payment processors, analytics) who assist us in operating the service, always under strict confidentiality agreements. We may also disclose data when required by law.</p>
+
+                <h3>4. Data security</h3>
+                <p>We implement industry‑standard technical and organizational measures to protect your data, including encryption, access controls, and regular security reviews. However, no method of transmission over the internet is 100% secure.</p>
+
+                <h3>5. Your rights</h3>
+                <p>Depending on your location, you may have the right to access, correct, delete, or restrict the processing of your personal data. To exercise these rights, contact us at <strong>privacy@ministadium.bond</strong>.</p>
+
+                <h3>6. Children's privacy</h3>
+                <p>Our services are not directed to individuals under 16. We do not knowingly collect personal data from children.</p>
+
+                <h3>7. Changes to this policy</h3>
+                <p>We may update this Privacy Policy from time to time. We will notify you of any material changes via email or a prominent notice on our site.</p>
+
+                <p style="margin-top:24px;"><i class="fas fa-envelope" style="color:#1d6fe0; margin-right:8px;"></i> Questions? Email us at <strong>privacy@ministadium.bond</strong>.</p>
+            </section>
+
+            <!-- ---------- TERMS AND CONDITIONS ---------- -->
+            <section id="terms" class="section-card legal-content">
+                <h2><i class="fas fa-file-contract"></i> Terms & Conditions</h2>
+                <span class="last-updated"><i class="far fa-calendar-alt" style="margin-right:6px;"></i>Effective: April 2025</span>
+
+                <p>Welcome to <strong>ministadium.bond</strong>. By accessing or using our website and services, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use our services.</p>
+
+                <h3>1. Accounts & eligibility</h3>
+                <p>You must be at least 16 years old to create an account. You are responsible for maintaining the confidentiality of your credentials and for all activities under your account.</p>
+
+                <h3>2. Subscriptions & billing</h3>
+                <ul>
+                    <li>Subscription plans are billed monthly in advance.</li>
+                    <li>You may cancel at any time; access continues until the end of the current billing period.</li>
+                    <li>Fees are non‑refundable except where required by law.</li>
+                    <li>We may change plan prices with 30 days' notice.</li>
+                </ul>
+
+                <h3>3. Acceptable use</h3>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Use the service for any unlawful purpose or in violation of any regulations.</li>
+                    <li>Attempt to gain unauthorized access to our systems or other users' accounts.</li>
+                    <li>Reproduce, distribute, or resell any content without permission.</li>
+                    <li>Interfere with the proper functioning of the website or services.</li>
+                </ul>
+
+                <h3>4. Content & intellectual property</h3>
+                <p>All content on MiniStadium (including logos, text, graphics, and match data) is owned by us or our licensors and is protected by intellectual property laws. You may not use our branding without prior written consent.</p>
+
+                <h3>5. Limitation of liability</h3>
+                <p>To the maximum extent permitted by law, MiniStadium shall not be liable for any indirect, incidental, or consequential damages arising from your use of the service. Our total liability shall not exceed the amount you paid us in the last 6 months.</p>
+
+                <h3>6. Termination</h3>
+                <p>We reserve the right to suspend or terminate your account if you violate these terms. You may delete your account at any time.</p>
+
+                <h3>7. Governing law</h3>
+                <p>These terms are governed by the laws of the State of Delaware, without regard to conflict of law principles.</p>
+
+                <h3>8. Contact</h3>
+                <p>For any questions regarding these Terms, please contact <strong>legal@ministadium.bond</strong>.</p>
+
+                <div style="margin-top:28px; padding:16px 20px; background:#f2f8ff; border-radius:20px; font-size:0.95rem;">
+                    <i class="fas fa-info-circle" style="color:#1d6fe0; margin-right:8px;"></i>
+                    By using <strong>ministadium.bond</strong> you acknowledge that you have read and understood both our Privacy Policy and these Terms & Conditions.
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-copy">
+                <i class="fas fa-futbol" style="margin-right:6px;"></i> © 2025 MiniStadium · evangelin@ministadium.bond
+            </div>
+            <div class="footer-links">
+                <a href="#signup">Signup</a>
+                <a href="#subscribe">Subscribe</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- tiny script for demo interactions (password match not enforced, just visual) -->
+    <script>
+        // optional: highlight password mismatch? no need, but we can add a simple demo confirmation
+        // for better UX in real usage, but keep it minimal.
+        (function() {
+            // just a small console note
+            console.log('MiniStadium · signup, subscribe, privacy, terms');
+        })();
+    </script>
+</body>
+</html>
